@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#050508">
+    <title>Z Kurd Store</title>
+
+    <link rel="icon" type="image/jpeg" href="2121.jpg">
+    <meta property="og:image" content="2121.jpg">
+    <meta property="og:title" content="Z Kurd Store">
+    <meta property="og:description" content="باشترین ستۆری کوردی بۆ ئەپ و یاری">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Roboto:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --purple: #a855f7;
+            --purple-soft: #c084fc;
+            --purple-deep: #7c3aed;
+            --gold: #fbbf24;
+            --bg: #050508;
+            --text: #ffffff;
+            --text-sec: #a1a1b5;
+            --grad: linear-gradient(135deg, #a855f7, #fbbf24);
+            /* شووشەی سووک (بێ blur، بۆ ئەوەی مۆبایل قورس نەبێت) */
+            --glass: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03) 55%, rgba(168,85,247,0.1));
+        }
+
+        * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Vazirmatn', 'Roboto', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ---------- Background (cheap: gradients + transform only) ---------- */
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 85% 0%, rgba(168, 85, 247, 0.22), transparent 45%),
+                radial-gradient(circle at 0% 55%, rgba(251, 191, 36, 0.09), transparent 40%),
+                radial-gradient(circle at 90% 100%, rgba(124, 58, 237, 0.2), transparent 45%);
+        }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            will-change: transform;
+        }
+        .orb.o1 {
+            width: 340px; height: 340px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.4), transparent 68%);
+            top: -110px; right: -110px;
+            animation: drift1 16s ease-in-out infinite;
+        }
+        .orb.o2 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.16), transparent 68%);
+            bottom: -90px; left: -110px;
+            animation: drift2 20s ease-in-out infinite;
+        }
+        @keyframes drift1 {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(-40px, 50px, 0); }
+        }
+        @keyframes drift2 {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(50px, -40px, 0); }
+        }
+
+        .app-shell {
+            position: relative;
+            z-index: 1;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* ---------- Header ---------- */
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px 10px;
+        }
+        .brand h1 {
+            font-size: 24px;
+            margin: 0;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .brand p {
+            margin: 2px 0 0;
+            font-size: 12px;
+            color: var(--text-sec);
+        }
+        .store-logo-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            padding: 2px;
+            object-fit: cover;
+            cursor: pointer;
+            background: #111;
+            border: 2px solid var(--purple);
+            box-shadow: 0 0 22px rgba(168, 85, 247, 0.65);
+            transition: transform 0.2s;
+        }
+        .store-logo-btn:active { transform: scale(0.9); }
+
+        /* ---------- Hero banner (home) ---------- */
+        .hero-banner {
+            margin: 10px 16px 6px;
+            padding: 20px;
+            border-radius: 22px;
+            position: relative;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.6), rgba(168, 85, 247, 0.28) 55%, rgba(251, 191, 36, 0.24));
+            border: 1px solid rgba(192, 132, 252, 0.45);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 0 30px rgba(168, 85, 247, 0.35);
+        }
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 22px;
+            box-shadow: 0 0 50px 4px rgba(168, 85, 247, 0.6);
+            opacity: 0;
+            animation: pulse 3.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .hero-banner h2 {
+            margin: 0 0 6px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .hero-banner p {
+            margin: 0;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        /* ---------- Search ---------- */
+        .search-wrap { padding: 14px 16px 4px; }
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 16px;
+            height: 48px;
+            border-radius: 16px;
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+        .search-box:focus-within {
+            border-color: rgba(168, 85, 247, 0.7);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 0 4px rgba(168, 85, 247, 0.14);
+        }
+        .search-box svg { flex-shrink: 0; opacity: 0.6; }
+        .search-box input {
+            flex: 1;
+            background: none;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            min-width: 0;
+        }
+        .search-box input::placeholder { color: #70708a; }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 20px 10px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 18px;
+            border-radius: 4px;
+            background: var(--grad);
+        }
+
+        /* ---------- Cards ---------- */
+        .list-container { padding: 0 16px 40px; }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            background: var(--glass), #0b0b12;
+            border: 1px solid rgba(192, 132, 252, 0.32);
+            margin-bottom: 14px;
+            position: relative;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.26),
+                0 0 22px rgba(168, 85, 247, 0.28);
+            transition: transform 0.2s ease;
+            animation: cardIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+        /* strong glow that only animates opacity (GPU friendly) */
+        .list-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            box-shadow: 0 0 40px 3px rgba(168, 85, 247, 0.6), 0 0 70px rgba(251, 191, 36, 0.12);
+            opacity: 0;
+            animation: pulse 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .list-item:nth-child(2n)::after { animation-delay: 1s; }
+        .list-item:nth-child(3n)::after { animation-delay: 2s; }
+        @keyframes cardIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .list-item:active { transform: scale(0.97); }
+
+        .list-icon {
+            width: 66px;
+            height: 66px;
+            border-radius: 17px;
+            object-fit: cover;
+            background: #0a0a10;
+            flex-shrink: 0;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 22px rgba(168, 85, 247, 0.65), 0 0 44px rgba(168, 85, 247, 0.28);
+        }
+        .list-details { flex: 1; min-width: 0; }
+        .list-details h2 {
+            font-size: 16px;
+            margin: 0;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .list-details p {
+            font-size: 12.5px;
+            color: var(--text-sec);
+            margin: 3px 0 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .tags { display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
+        .badge {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-family: 'Roboto', sans-serif;
+            letter-spacing: 0.4px;
+        }
+        .badge-android {
+            background: rgba(168, 85, 247, 0.2);
+            color: var(--purple-soft);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+        }
+        .badge-free {
+            background: rgba(251, 191, 36, 0.12);
+            color: var(--gold);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+        }
+        .get-pill {
+            flex-shrink: 0;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, var(--purple-deep), var(--purple));
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 20px rgba(168, 85, 247, 0.6);
+        }
+
+        .empty {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-sec);
+            font-size: 14px;
+        }
+        .empty .big { font-size: 40px; margin-bottom: 8px; }
+
+        /* ---------- Details sheet ---------- */
+        .details-page {
+            position: fixed;
+            inset: 0;
+            background: #06060a;
+            z-index: 100;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            transform: translate3d(0, 100%, 0);
+            visibility: hidden;
+            will-change: transform;
+            transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.35s;
+        }
+        .details-page.open {
+            transform: translate3d(0, 0, 0);
+            visibility: visible;
+            transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
+        }
+        .sheet-inner { max-width: 520px; margin: 0 auto; padding-bottom: 50px; }
+
+        .nav-bar {
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            position: sticky;
+            top: 0;
+            background: rgba(6, 6, 10, 0.94);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            z-index: 5;
+        }
+        .back-btn {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--purple-soft);
+            background: rgba(168, 85, 247, 0.15);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            font-size: 18px;
+            font-family: inherit;
+            transition: transform 0.2s;
+        }
+        .back-btn:active { transform: scale(0.88); }
+        .nav-title {
+            font-weight: 700;
+            font-size: 16px;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* entrance animation for items inside the sheet */
+        .rise {
+            opacity: 0;
+            animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+            animation-delay: var(--d, 0s);
+        }
+        @keyframes rise {
+            from { opacity: 0; transform: translate3d(0, 22px, 0); }
+            to { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+
+        /* ----- Banner (top part of the app page) ----- */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            border-radius: 0 0 34px 34px;
+            background:
+                radial-gradient(circle at 80% 10%, rgba(168, 85, 247, 0.55), transparent 55%),
+                radial-gradient(circle at 10% 90%, rgba(251, 191, 36, 0.28), transparent 55%),
+                linear-gradient(180deg, #160a2c, #07070d);
+            border-bottom: 1px solid rgba(192, 132, 252, 0.35);
+            box-shadow: 0 10px 50px rgba(168, 85, 247, 0.35);
+        }
+        /* small blurred copy of the icon = glow in the icon's own colors */
+        .hero-blur {
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            top: -30px;
+            inset-inline-start: -40px;
+            object-fit: cover;
+            filter: blur(40px) saturate(1.8);
+            opacity: 0.55;
+            z-index: -1;
+            animation: heroFloat 7s ease-in-out infinite;
+            will-change: transform;
+        }
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            z-index: -1;
+            will-change: transform;
+        }
+        .hero-orb.h1 {
+            width: 220px; height: 220px;
+            top: -70px; inset-inline-end: -60px;
+            background: radial-gradient(circle, rgba(192, 132, 252, 0.55), transparent 68%);
+            animation: drift1 9s ease-in-out infinite;
+        }
+        .hero-orb.h2 {
+            width: 200px; height: 200px;
+            bottom: -80px; inset-inline-start: 30%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.32), transparent 68%);
+            animation: drift2 11s ease-in-out infinite;
+        }
+        @keyframes heroFloat {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(60px, 30px, 0) scale(1.15); }
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            left: 0; right: 0; top: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--purple-soft), var(--gold), transparent);
+            opacity: 0.9;
+        }
+
+        .app-header {
+            position: relative;
+            padding: 28px 20px 28px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .icon-wrap {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            flex-shrink: 0;
+        }
+        .icon-wrap::before,
+        .icon-wrap::after {
+            content: '';
+            position: absolute;
+            border-radius: 34px;
+            pointer-events: none;
+        }
+        .icon-wrap::before {
+            inset: -20px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.95), rgba(251, 191, 36, 0.3) 55%, transparent 72%);
+            animation: halo 3s ease-in-out infinite;
+        }
+        .icon-wrap::after {
+            inset: -8px;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            border-radius: 30px;
+            animation: ring 3s ease-in-out infinite;
+        }
+        @keyframes halo {
+            0%, 100% { opacity: 0.55; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+        @keyframes ring {
+            0%, 100% { opacity: 0; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.08); }
+        }
+        .big-icon {
+            position: relative;
+            z-index: 1;
+            width: 96px;
+            height: 96px;
+            border-radius: 24px;
+            object-fit: cover;
+            background: #111;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: bob 4s ease-in-out infinite;
+        }
+        @keyframes bob {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            50% { transform: translate3d(0, -5px, 0); }
+        }
+        .app-title {
+            margin: 0;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            text-shadow: 0 0 24px rgba(168, 85, 247, 0.8);
+        }
+        .app-sub {
+            color: #e9d5ff;
+            font-weight: 500;
+            margin-top: 6px;
+            font-size: 13.5px;
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: flex;
+            margin: 20px 16px 0;
+            border-radius: 18px;
+            background: var(--glass), #0b0b12;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 24px rgba(168, 85, 247, 0.25);
+            overflow: hidden;
+        }
+        .stat {
+            flex: 1;
+            text-align: center;
+            padding: 13px 6px;
+            border-inline-start: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .stat:first-child { border-inline-start: none; }
+        .stat b {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: 'Roboto', 'Vazirmatn', sans-serif;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat span { display: block; font-size: 11px; color: var(--text-sec); margin-top: 3px; }
+
+        .install-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #7c3aed, #a855f7 55%, #fbbf24);
+            color: #fff;
+            padding: 16px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            margin: 18px 16px 6px;
+            font-size: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 34px rgba(168, 85, 247, 0.65);
+            transition: transform 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+        .install-btn::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            left: -60%;
+            width: 40%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transform: skewX(-20deg);
+            animation: shine 3.5s ease-in-out infinite;
+        }
+        @keyframes shine {
+            0%, 55% { transform: translate3d(0, 0, 0) skewX(-20deg); }
+            100% { transform: translate3d(600%, 0, 0) skewX(-20deg); }
+        }
+        .install-btn:active { transform: scale(0.96); }
+
+        .block-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 22px 20px 6px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .block-title::before {
+            content: '';
+            width: 4px;
+            height: 16px;
+            border-radius: 4px;
+            background: var(--grad);
+        }
+
+        .screenshots {
+            display: flex;
+            overflow-x: auto;
+            gap: 12px;
+            padding: 10px 20px 14px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .screenshots::-webkit-scrollbar { display: none; }
+        .screenshots img {
+            min-width: 160px;
+            height: 290px;
+            border-radius: 18px;
+            object-fit: cover;
+            scroll-snap-align: start;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            background: #0c0c12;
+            box-shadow: 0 0 22px rgba(168, 85, 247, 0.25);
+            cursor: zoom-in;
+        }
+
+        .info-card {
+            margin: 8px 16px 0;
+            padding: 18px;
+            border-radius: 18px;
+            background: var(--glass), #0b0b12;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 24px rgba(168, 85, 247, 0.22);
+        }
+        .info-card h3 {
+            margin: 0 0 8px;
+            font-size: 15px;
+            font-weight: 700;
+            background: var(--grad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .info-card p {
+            margin: 0;
+            color: var(--text-sec);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* ---------- Lightbox ---------- */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0s linear 0.2s;
+            padding: 20px;
+        }
+        .lightbox.open { opacity: 1; visibility: visible; transition: opacity 0.2s, visibility 0s; }
+        .lightbox img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 16px;
+            box-shadow: 0 0 50px rgba(168, 85, 247, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 6px 20px 40px;
+            font-size: 12px;
+            color: #55556a;
+        }
+
+        @media (max-width: 400px) {
+            .list-icon { width: 56px; height: 56px; }
+            .icon-wrap, .big-icon { width: 82px; height: 82px; }
+            .app-title { font-size: 21px; }
+            .screenshots img { min-width: 140px; height: 250px; }
+            .get-pill { padding: 7px 12px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition-duration: 0.01ms !important; }
+            .rise { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg">
+        <div class="orb o1"></div>
+        <div class="orb o2"></div>
+    </div>
+
+    <div class="app-shell">
+        <div class="header-container">
+            <div class="brand">
+                <h1>Z Kurd Store</h1>
+                <p>باشترین ستۆری کوردی بۆ ئەپ و یاری</p>
+            </div>
+            <img src="2121.jpg" class="store-logo-btn" onclick="openApp('store')" alt="Z Kurd Logo" onerror="fb(this)">
+        </div>
+
+        <div class="hero-banner">
+            <h2>ئەپ و یاری بێ بەرامبەر</h2>
+            <p>باشترین ئەپ و یارییەکان بۆ ئەندرۆید، بە یەک کلیک دایبەزێنە.</p>
+        </div>
+
+        <div class="search-wrap">
+            <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="search" type="search" placeholder="بگەڕێ بۆ ئەپ یان یاری..." autocomplete="off">
+            </div>
+        </div>
+
+        <div class="section-title">هەموو ئەپەکان</div>
+
+        <div id="list-view" class="list-container"></div>
+        <div id="empty" class="empty"><div class="big">🔍</div>هیچ ئەپێک نەدۆزرایەوە</div>
+
+        <div class="footer">© Z Kurd Store</div>
+    </div>
+
+    <!-- Details sheet (filled by JS) -->
+    <div id="sheet" class="details-page"></div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()"><img id="lbImg" alt=""></div>
+
+    <script>
+        /* =====================================================
+           ئەپێکی نوێ زیاد بکەیت: تەنها یەک بلۆکی نوێ لە خوارەوە
+           کۆپی بکە و زانیارییەکانی بگۆڕە.
+           ===================================================== */
+        const APPS = [
+            {
+                id: 'battery', name: 'Battery', icon: 'me.png', version: 'وەشان 2.5',
+                sub: 'زانیاری دەربارەی پاتری مۆبایلەکەت', type: 'Utility', size: '2MB', note: 'Contains Ads',
+                apk: 'Battery.apk', shots: ['a.jpg', 'b.jpg', 'c.jpg'],
+                aboutTitle: 'دەربارەی ئەپەکە',
+                about: 'ئەپێکی سادە بۆ پیشاندانی ڕێژەی بارگاویبوونی پاتری مۆبایلەکەت، بە شێوەیەکی ڕوون و خوێندنەوە.'
+            },
+            {
+                id: 'kmb', name: 'KMB', icon: 'm.png', version: 'وەشان 3.1',
+                sub: 'وەشانی نوێی KMB', type: 'Official App', size: '',
+                apk: 'KMB.apk', shots: ['1.jpg', '2.jpg', '3.jpg'],
+                aboutTitle: 'دەربارەی ئەپەکە',
+                about: 'باشترین و خێراترین وەشانی kurdstsn my bank بۆ ئەندرۆید.'
+            },
+            {
+                id: 'quoridor', name: 'Quoridor Game', icon: 'quoridor.png', version: 'وەشان 1.0',
+                sub: 'یارییەکی ستراتیژی بەچێژ', type: 'Board Game', size: '15MB',
+                apk: 'Quoridor.apk', shots: ['q1.jpg', 'q2.jpg', 'q3.jpg'],
+                aboutTitle: 'دەربارەی یاریەکە',
+                about: 'یاری کۆریدۆر یەکێکە لە باشترین یارییە ستراتیژییەکان. دەتوانیت بە دروستکردنی ئاستەنگ و دیوار ڕێگە لە ڕکابەرەکەت بگریت بۆ ئەوەی یەکەم کەس بێت بگاتە لای بەرامبەر.'
+            },
+            {
+                id: 'calculator', name: 'Calculator', icon: '10.png', version: 'وەشان 1.0',
+                sub: 'ژمێرەری زیرەک و پێشکەوتوو', type: 'Utility', size: '4MB',
+                apk: 'Calculator.apk', shots: ['20.png', '30.png', '40.png'],
+                aboutTitle: 'دەربارەی ئەپەکە',
+                about: 'ژمێرەرێکی خێرا و مۆدێرن بۆ ئەنجامدانی حیسابات و هاوکێشە بیرکارییەکان بە شێوازێکی ئاسان و ڕوون.'
+            },
+            {
+                id: 'hangman', name: 'Hangman', icon: 'hangman.png', version: 'یاری دۆزینەوەی وشە',
+                sub: 'یاری دۆزینەوەی وشە', type: 'Word Game', size: '',
+                apk: 'Hangman.apk', shots: ['hm1.jpg', 'hm2.jpg', 'hm3.jpg'],
+                aboutTitle: 'دەربارەی یاریەکە',
+                about: 'یاری هانگمان یارییەکی وشەیی بەچێژە. پیت یەک بە یەک هەڵبژێرە و هەوڵ بدە وشەکە پێش ئەوەی هەموو هەوڵەکانت تەواو بن بدۆزیتەوە.'
+            },
+            {
+                id: 'chess', name: 'Chess', icon: 'chess.png', version: 'یاری شەترەنج',
+                sub: 'یاری شەترەنج، ستراتیژی و بیرکردنەوە', type: 'Board Game', size: '',
+                apk: 'Chess.apk', shots: ['ch1.jpg', 'ch2.jpg', 'ch3.jpg'],
+                aboutTitle: 'دەربارەی یاریەکە',
+                about: 'یاری شەترەنج کلاسیکترین یاری ستراتیژییە. لەگەڵ هەڵبژاردنی ئاستەکان، بە کۆمپیوتەر یان هاوڕێکەت یاری بکە و توانای بیرکردنەوەت پەرەپێ بدە.'
+            },
+            {
+                id: 'domino', name: 'Domino', icon: 'domino.png', version: 'یاری دۆمینۆ',
+                sub: 'یاری دۆمینۆ بە هاوڕێکانت', type: 'Board Game', size: '',
+                apk: 'Domino.apk', shots: ['dm1.jpg', 'dm2.jpg', 'dm3.jpg'],
+                aboutTitle: 'دەربارەی یاریەکە',
+                about: 'یاری دۆمینۆ یارییەکی ئاسان و خۆشە. تەختەکانت بە ڕیز دابنێ، ژمارەکان بەراورد بکە و یەکەم کەسێک بە کە هەموو تەختەکانی تەواو بکات.'
+            }
+        ];
+
+        // ئەپی خودی ستۆرەکە (کاتێک لۆگۆکە دەگوشیت)
+        const STORE = {
+            id: 'store', name: 'Z Kurd Store', icon: '2121.jpg',
+            sub: 'زێت کورد ستۆر دابەزێنە', type: 'Official App', size: '5MB',
+            apk: 'zkurdstore.apk', shots: ['mn.jpg', 'cm.jpg'],
+            aboutTitle: 'دەربارەی ئەپەکە',
+            about: 'ئەپی فەرمی Z Kurd Store بۆ دابەزاندنی باشترین ئەپ و یارییە مۆدکراو و نایابەکان بۆ سیستەمی ئەندرۆید. هەموو ئەپەکان بە بێ هیچ پارەیەک.'
+        };
+
+        const PH = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#fbbf24"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="66" font-size="52" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">Z</text></svg>'
+        );
+        function fb(img) { img.onerror = null; img.src = PH; }
+
+        const listEl = document.getElementById('list-view');
+        const sheet = document.getElementById('sheet');
+        const emptyEl = document.getElementById('empty');
+        let sheetOpen = false;
+
+        function renderList(filter) {
+            const q = (filter || '').trim().toLowerCase();
+            const items = APPS.filter(a => !q || (a.name + ' ' + a.sub + ' ' + a.type).toLowerCase().includes(q));
+            listEl.innerHTML = items.map((a, i) => `
+                <div class="list-item" style="animation-delay:${i * 0.05}s" onclick="openApp('${a.id}')">
+                    <img src="${a.icon}" class="list-icon" alt="${a.name}" loading="lazy" decoding="async" onerror="fb(this)">
+                    <div class="list-details">
+                        <h2>${a.name}</h2>
+                        <p>${a.version}</p>
+                        <div class="tags">
+                            <span class="badge badge-android">android</span>
+                            <span class="badge badge-free">FREE</span>
+                        </div>
+                    </div>
+                    <span class="get-pill">وەرگرتن</span>
+                </div>
+            `).join('');
+            emptyEl.style.display = items.length ? 'none' : 'block';
+        }
+
+        function openApp(id) {
+            const a = id === 'store' ? STORE : APPS.find(x => x.id === id);
+            if (!a) return;
+
+            const stats = [
+                { v: 'Android', l: 'سیستەم' },
+                { v: 'Free', l: 'نرخ' },
+                a.size ? { v: a.size, l: 'قەبارە' } : { v: a.type, l: 'جۆر' }
+            ];
+
+            sheet.innerHTML = `
+                <div class="sheet-inner">
+                    <div class="nav-bar">
+                        <button class="back-btn" onclick="closeSheet()" aria-label="Close">✕</button>
+                        <span class="nav-title">Z Kurd Store</span>
+                    </div>
+                    <div class="hero">
+                        <img class="hero-blur" src="${a.icon}" alt="" aria-hidden="true">
+                        <div class="hero-orb h1"></div>
+                        <div class="hero-orb h2"></div>
+                        <div class="app-header">
+                            <div class="icon-wrap rise" style="--d:.05s">
+                                <img src="${a.icon}" class="big-icon" alt="${a.name}" decoding="async" onerror="fb(this)">
+                            </div>
+                            <div style="flex:1;min-width:0;">
+                                <h1 class="app-title rise" style="--d:.15s">${a.name}</h1>
+                                <div class="app-sub rise" style="--d:.25s">${a.sub}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stats rise" style="--d:.3s">
+                        ${stats.map(s => `<div class="stat"><b>${s.v}</b><span>${s.l}</span></div>`).join('')}
+                    </div>
+                    <a href="${a.apk}" class="install-btn rise" style="--d:.4s" download>⬇ دابەزاندن</a>
+                    <div class="block-title rise" style="--d:.5s">وێنەکان</div>
+                    <div class="screenshots rise" style="--d:.55s">
+                        ${a.shots.map((s, i) => `<img src="${s}" alt="Screen ${i + 1}" loading="lazy" decoding="async" onclick="openLightbox(this.src)" onerror="this.style.display='none'">`).join('')}
+                    </div>
+                    <div class="info-card rise" style="--d:.65s">
+                        <h3>${a.aboutTitle}</h3>
+                        <p>${a.about}</p>
+                    </div>
+                </div>
+            `;
+
+            sheet.scrollTop = 0;
+            sheet.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            if (!sheetOpen) {
+                history.pushState({ sheet: 1 }, '');
+                sheetOpen = true;
+            }
+        }
+
+        function hideSheet() {
+            sheetOpen = false;
+            sheet.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        function closeSheet() {
+            if (sheetOpen) history.back(); else hideSheet();
+        }
+        window.addEventListener('popstate', () => { if (sheetOpen) hideSheet(); });
+
+        function openLightbox(src) {
+            document.getElementById('lbImg').src = src;
+            document.getElementById('lightbox').classList.add('open');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                if (document.getElementById('lightbox').classList.contains('open')) closeLightbox();
+                else if (sheetOpen) closeSheet();
+            }
+        });
+
+        document.getElementById('search').addEventListener('input', e => renderList(e.target.value));
+
+        renderList();
+    </script>
+</body>
+</html>
